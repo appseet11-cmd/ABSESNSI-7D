@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Link dengan Timer Mundur</title>
+    <style>
+        /* Gaya dasar agar terlihat rapi */
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+        #countdownLink {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #007bff;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        /* Gaya saat link dinonaktifkan (selama countdown) */
+        #countdownLink.disabled {
+            background-color: #cccccc;
+            color: #666666;
+            cursor: not-allowed;
+            pointer-events: none; /* Mencegah klik */
+        }
+        /* Gaya saat link aktif (setelah countdown) */
+        #countdownLink:hover:not(.disabled) {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Link dengan ID untuk dikontrol oleh JavaScript -->
+    <a id="countdownLink" class="disabled" href="https://script.google.com/macros/s/AKfycbwWA3pDvHkMIkDLonLbgsZ_g_5uXTzoxMdx455CFJ4Usq4_kcIZRVcIlsuBTTnZSbGF/exec">Tunggu 4 detik...</a>
+
+    <script>
+        // Atur durasi hitungan mundur (dalam detik)
+        let timeLeft = 4;
+        const linkElement = document.getElementById('countdownLink');
+
+        // Fungsi untuk menjalankan timer setiap 1 detik (1000 milidetik)
+        const timer = setInterval(() => {
+            timeLeft--; // Kurangi waktu sebanyak 1 detik
+
+            if (timeLeft > 0) {
+                // Update teks link dengan sisa waktu
+                linkElement.innerText = `Tunggu ${timeLeft} detik...`;
+            } else {
+                // Hentikan timer ketika waktu habis
+                clearInterval(timer);
+                
+                // Ubah teks dan aktifkan link
+                linkElement.innerText = "Klik di sini untuk melanjutkan";
+                linkElement.classList.remove('disabled'); // Hapus class disabled
+                
+                // OPSI: Jika ingin link otomatis terbuka setelah 4 detik, 
+                // hapus tanda komentar (//) pada baris di bawah ini:
+                window.location.href = linkElement.href;
+            }
+        }, 1000);
+    </script>
+
+</body>
+</html>
